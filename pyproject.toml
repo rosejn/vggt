@@ -7,6 +7,13 @@ dependencies = [
     "einops",
     "safetensors",
     "opencv-python",
+    "blacksheep>=2.0.8",
+    "uvicorn>=0.24.0",
+    "requests",
+    "trimesh",
+    "ray>=2.49.2",
+    "torch>=2.8.0",
+    "torchvision>=0.23.0",
 ]
 name = "vggt"
 requires-python = ">= 3.10"
@@ -49,4 +56,29 @@ vggt = { path = ".", editable = true }
 default = { solve-group = "default" }
 demo = { features = ["demo"], solve-group = "default" }
 
+[tool.pixi.dependencies]
+# Pin Python to a version supported by torch/torchvision
+python = "3.11.*"
+
 [tool.pixi.tasks]
+# Common tasks for local development
+install = "pip install -e ."
+serve = "uvicorn service:app --host 0.0.0.0 --port 8000"
+demo-gradio = "python demo_gradio.py"
+demo-viser = "python demo_viser.py --image_folder examples/lego/images"
+demo-colmap = "python demo_colmap.py --scene_dir examples/lego"
+tests = "pytest -q"
+
+# Feature to include optional demo deps
+[tool.pixi.features.demo.pypi-dependencies]
+gradio = "==5.17.1"
+viser = "==0.2.23"
+tqdm = "*"
+hydra-core = "*"
+omegaconf = "*"
+opencv-python = "*"
+scipy = "*"
+onnxruntime = "*"
+requests = "*"
+trimesh = "*"
+matplotlib = "*"

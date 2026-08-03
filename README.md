@@ -53,6 +53,34 @@ pip install -r requirements.txt
 
 Alternatively, you can install VGGT as a package (<a href="docs/package.md">click here</a> for details).
 
+### Pixi Setup (recommended for standalone env)
+
+This repository ships with a Pixi configuration to create an isolated environment with a supported Python version.
+
+```bash
+# Create and activate the default environment (Python 3.11)
+pixi install
+pixi shell
+
+# Install the package in editable mode
+pixi run install
+
+# Optional: demo environment with visualization tools
+pixi shell -e demo
+```
+
+Run common tasks via Pixi:
+
+```bash
+# Start API server
+pixi run serve
+
+# Demos
+pixi run demo-gradio
+pixi run demo-viser
+pixi run demo-colmap
+```
+
 
 Now, try the model with just a few lines of code:
 
